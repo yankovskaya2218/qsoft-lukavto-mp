@@ -53,6 +53,9 @@
   .grow-row:first-child{ padding-top:0; }
   .grow-row .lead{ display:flex; align-items:center; gap:18px; font-size:var(--point); font-weight:700; min-width:520px; max-width:520px; line-height:1.15; }
   .grow-row .desc{ font-size:var(--body); color:var(--muted); line-height:1.4; padding-top:10px; }
+  .rows.tight .grow-row{ padding:19px 0; }
+  .rows.tight .grow-row .lead{ font-size:34px; min-width:500px; max-width:500px; }
+  .rows.tight .grow-row .desc{ font-size:20px; padding-top:8px; }
 
   .collist{ display:grid; grid-template-columns:1fr 1fr; gap:56px 80px; align-items:start; }
   .collist .ch{ font-size:var(--point); font-weight:700; margin-bottom:28px; line-height:1.15; }
@@ -220,17 +223,17 @@
   <!-- 6 · ОТСЫЛКА НА ПРИЁМКУ -->
   <section class="slide">
     <div class="head">
-      <div class="eyebrow reveal">Опыт с&nbsp;вашей 1С</div>
-      <h1 class="reveal">Часть интеграции уже в&nbsp;работе</h1>
+      <div class="eyebrow reveal">Пересечение проектов</div>
+      <h1 class="reveal">Пересечение с&nbsp;проектом приёмки</h1>
     </div>
     <div class="body center">
-      <div class="subtitle reveal" style="margin-bottom:44px;">Для ЛУКАВТО мы&nbsp;уже разрабатываем приложение приёмки на&nbsp;той&nbsp;же 1С Альфа-Авто.</div>
+      <div class="subtitle reveal" style="margin-bottom:44px;">Для ЛУКАВТО мы&nbsp;готовим проект приёмки на&nbsp;той&nbsp;же 1С Альфа-Авто. Часть работ пересекается:</div>
       <ul class="pts reveal">
-        <li>Часть контура интеграции с&nbsp;1С уже развёрнута</li>
-        <li>Модуль подписания документов переиспользуем</li>
-        <li>Общий backend заказ-нарядов на&nbsp;1С</li>
+        <li>Интеграция с&nbsp;1С Альфа-Авто</li>
+        <li>Подписание документов клиентом</li>
+        <li>Backend заказ-нарядов</li>
       </ul>
-      <div class="note reveal" style="margin-top:44px; color:var(--accent); font-size:24px; font-weight:600;">Снижает риск интеграции и&nbsp;часть стоимости.</div>
+      <div class="note reveal" style="margin-top:44px; color:var(--accent); font-size:24px; font-weight:600;">Пересечение снижает риск интеграции и&nbsp;часть стоимости.</div>
     </div>
   </section>
 
@@ -249,7 +252,7 @@
   <section class="slide">
     <div class="head">
       <div class="eyebrow reveal">Как предлагаем двигаться</div>
-      <h1 class="reveal">Задачу поняли. До&nbsp;разработки предлагаем обследование</h1>
+      <h1 class="reveal">Для уточнения деталей предлагаем предпроектное обследование</h1>
     </div>
     <div class="body center">
       <div class="road reveal">
@@ -306,11 +309,12 @@
       <h1 class="reveal">Что прорабатываем на&nbsp;ППО</h1>
     </div>
     <div class="body center">
-      <div class="rows reveal">
+      <div class="rows tight reveal">
         <div class="grow-row"><div class="lead"><span class="dot"></span>Интеграция с&nbsp;1С</div><div class="desc">Состав данных и&nbsp;методов API, доработки под&nbsp;чат, тестовый контур</div></div>
         <div class="grow-row"><div class="lead"><span class="dot"></span>Запись на&nbsp;сервис (CJM)</div><div class="desc">Сценарий записи, слоты в&nbsp;реальном времени, подтверждение и&nbsp;синхронизация с&nbsp;1С</div></div>
         <div class="grow-row"><div class="lead"><span class="dot"></span>Дедуп клиента и&nbsp;авто</div><div class="desc">Привязка по&nbsp;телефону и&nbsp;VIN, до&nbsp;3&nbsp;авто на&nbsp;номер, отвязка проданных</div></div>
         <div class="grow-row"><div class="lead"><span class="dot"></span>Чат с&nbsp;сервисом</div><div class="desc">Режим и&nbsp;объём двусторонней синхронизации, типы файлов, привязка к&nbsp;заказ-наряду</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Действия сотрудника в&nbsp;чате</div><div class="desc">Полный набор в&nbsp;чате (статус, документы из&nbsp;1С, запись, согласование работ) или&nbsp;только переписка, а&nbsp;операции в&nbsp;админке</div></div>
         <div class="grow-row"><div class="lead"><span class="dot"></span>История и&nbsp;документы</div><div class="desc">Выгрузка заказ-нарядов и&nbsp;визитов из&nbsp;1С, статусы, PDF</div></div>
         <div class="grow-row"><div class="lead"><span class="dot"></span>Архитектура и&nbsp;рамки</div><div class="desc">Бэк-слой, объём работ, Feature list с&nbsp;оценкой</div></div>
       </div>
@@ -337,10 +341,15 @@
         </div>
         <div class="ftrow">
           <div class="role"><span class="dot"></span>Сис. архитектор (Senior)</div><div class="rate">5 000 ₽</div>
-          <div class="wk">0,5</div><div class="wk">0,5</div><div class="wk">-</div>
-          <div class="val">200 000 ₽</div>
+          <div class="wk">0,5</div><div class="wk">0,5</div><div class="wk">0,5</div>
+          <div class="val">300 000 ₽</div>
         </div>
-        <div class="ftsum"><div class="sl">Итого</div><div class="sv">620 000 ₽ <span class="vat">(без НДС)</span></div></div>
+        <div class="ftrow">
+          <div class="role"><span class="dot"></span>Менеджер проекта</div><div class="rate">3 500 ₽</div>
+          <div class="wk">0,2</div><div class="wk">0,2</div><div class="wk">0,2</div>
+          <div class="val">84 000 ₽</div>
+        </div>
+        <div class="ftsum"><div class="sl">Итого</div><div class="sv">804 000 ₽ <span class="vat">(без НДС)</span></div></div>
       </div>
       <div class="note reveal" style="margin-top:40px;">Срок 3&nbsp;недели&nbsp;· 1&nbsp;FTE&nbsp;=&nbsp;40&nbsp;ч/нед&nbsp;· модель Time&nbsp;&amp;&nbsp;Materials&nbsp;· суммы предварительные, без&nbsp;НДС.</div>
     </div>
@@ -355,7 +364,7 @@
     <div class="body center">
       <div class="collist reveal">
         <div>
-          <div class="ch">Мобильное приложение<span class="amt">iOS&nbsp;/ Android&nbsp;· ≈&nbsp;3,0 млн&nbsp;₽</span></div>
+          <div class="ch">Мобильное приложение<span class="amt">iOS&nbsp;/ Android&nbsp;· предварительно ≈&nbsp;3,0 млн&nbsp;₽</span></div>
           <ul class="bul">
             <li>Личный кабинет: авторизация, профиль, список авто</li>
             <li>История обслуживания автомобиля</li>
@@ -366,7 +375,7 @@
           </ul>
         </div>
         <div>
-          <div class="ch">Backend, интеграции и&nbsp;админка<span class="amt">≈&nbsp;4,0 млн&nbsp;₽</span></div>
+          <div class="ch">Backend, интеграции и&nbsp;админка<span class="amt">предварительно ≈&nbsp;4,0 млн&nbsp;₽</span></div>
           <ul class="bul">
             <li>Интеграция с&nbsp;1С Альфа-Авто: заказ-наряды, история, клиенты, авто, статусы, запись</li>
             <li>Push-сервис: FCM&nbsp;/ APNs</li>
