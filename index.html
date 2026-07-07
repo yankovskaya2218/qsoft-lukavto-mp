@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<!-- Дек: клиентское мобильное приложение ЛУКАВТО. Стиль QSOFT тёмный (эталон). Source: «Текст презентации v1.md». -->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QSOFT · Мобильное приложение ЛУКАВТО</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --h1:80px; --cover:120px; --point:40px; --num:70px; --subtitle:28px; --body:24px; --small:20px; --pad:60px;
+    --bg-stage:#000; --slide:#0E1010; --card:#1E1F21; --card-2:#262729;
+    --ink:#ffffff; --muted:rgba(255,255,255,.64); --faint:rgba(255,255,255,.40);
+    --hair:rgba(255,255,255,.13);
+    --accent:#F89818; --accent-2:#F0643C;
+    --ok:#3DDC97; --ok-soft:rgba(61,220,151,.12); --bad:#FF5A4D; --bad-soft:rgba(255,90,77,.12);
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{ font-family:'Manrope',sans-serif; background:var(--bg-stage); color:var(--ink); overflow:hidden; font-weight:400; -webkit-font-smoothing:antialiased; }
+  #scaler{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  #stage{ width:1920px; height:1080px; position:relative; transform-origin:center center; flex:0 0 auto; }
+  .slide{ position:absolute; inset:0; background:var(--slide); padding:var(--pad); display:flex; flex-direction:column; opacity:0; visibility:hidden; overflow:hidden; transition:opacity .45s cubic-bezier(.2,.7,.2,1); }
+  .slide.active{ opacity:1; visibility:visible; }
+  .pageno{ position:absolute; right:var(--pad); bottom:40px; font-size:16px; color:var(--faint); letter-spacing:.06em; }
+  .slide.active .reveal{ animation:rise .55s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.active .reveal:nth-child(2){ animation-delay:.06s; } .slide.active .reveal:nth-child(3){ animation-delay:.12s; } .slide.active .reveal:nth-child(4){ animation-delay:.18s; }
+  @keyframes rise{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;} }
+
+  .glow{ position:absolute; width:1100px; height:1100px; border-radius:50%; right:-260px; top:-340px; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(248,152,24,.55), rgba(240,80,50,.32) 42%, rgba(150,20,80,.10) 70%, transparent 78%); filter:blur(8px); }
+
+  .head{ display:flex; flex-direction:column; gap:27px; align-items:flex-start; }
+  .eyebrow{ align-self:flex-start; font-size:19px; color:var(--ink); border:1.5px solid rgba(255,255,255,.32); border-radius:999px; padding:9px 22px; letter-spacing:.01em; }
+  h1{ font-size:var(--h1); font-weight:700; line-height:1.06; letter-spacing:-.02em; color:var(--ink); max-width:1560px; }
+  h1.compact{ font-size:64px; }
+  .subtitle{ font-size:var(--subtitle); color:var(--muted); line-height:1.4; max-width:1300px; font-weight:400; }
+  .note{ font-size:var(--small); color:var(--muted); line-height:1.45; }
+  .body{ flex:1; display:flex; flex-direction:column; min-height:0; }
+  .body.center{ justify-content:center; } .body.bottom{ justify-content:flex-end; } .body.top{ justify-content:flex-start; }
+  .gap{ flex:1 1 auto; }
+
+  .dot{ width:13px; height:13px; border-radius:50%; background:var(--accent); flex:0 0 auto; }
+
+  .pts{ list-style:none; display:flex; flex-direction:column; gap:28px; max-width:1400px; }
+  .pts li{ font-size:var(--body); line-height:1.4; padding-left:36px; position:relative; color:var(--ink); }
+  .pts li::before{ content:""; position:absolute; left:0; top:12px; width:13px; height:13px; border-radius:50%; background:var(--accent); }
+
+  .rows{ display:flex; flex-direction:column; }
+  .grow-row{ display:flex; align-items:flex-start; gap:20px; padding:26px 0; border-bottom:1px solid var(--hair); }
+  .grow-row:first-child{ padding-top:0; }
+  .grow-row .lead{ display:flex; align-items:center; gap:18px; font-size:var(--point); font-weight:700; min-width:520px; max-width:520px; line-height:1.15; }
+  .grow-row .desc{ font-size:var(--body); color:var(--muted); line-height:1.4; padding-top:10px; }
+
+  .collist{ display:grid; grid-template-columns:1fr 1fr; gap:56px 80px; align-items:start; }
+  .collist .ch{ font-size:var(--point); font-weight:700; margin-bottom:28px; line-height:1.15; }
+  .collist .bul{ list-style:none; display:flex; flex-direction:column; gap:22px; padding-bottom:34px; border-bottom:1px solid var(--hair); }
+  .collist .bul li{ font-size:var(--small); line-height:1.45; color:var(--muted); padding-left:34px; position:relative; }
+  .collist .bul li::before{ content:""; position:absolute; left:0; top:10px; width:12px; height:12px; border-radius:50%; background:var(--accent); }
+
+  /* ПОТОК-СХЕМА */
+  .flow{ display:flex; align-items:stretch; }
+  .node{ background:var(--card); border:1.5px solid var(--hair); border-radius:18px; padding:34px; display:flex; flex-direction:column; justify-content:center; min-height:200px; flex:1; }
+  .node .nh{ font-size:var(--subtitle); font-weight:600; line-height:1.2; }
+  .node .nd{ font-size:18px; color:var(--muted); margin-top:12px; line-height:1.4; }
+  .node.accent{ border-color:rgba(248,152,24,.55); background:rgba(248,152,24,.10); }
+  .node.store{ border-color:rgba(61,220,151,.40); background:var(--ok-soft); }
+  .arrow{ display:flex; align-items:center; justify-content:center; padding:0 22px; color:var(--accent); font-size:34px; flex:0 0 auto; }
+
+  /* ROADMAP: шаги работ */
+  .road{ display:flex; align-items:stretch; }
+  .rstep{ flex:1; background:var(--card); border:1.5px solid var(--hair); border-radius:18px; padding:32px 26px; display:flex; flex-direction:column; gap:14px; }
+  .rstep.now{ border-color:rgba(248,152,24,.55); background:rgba(248,152,24,.10); }
+  .rstep .rn{ font-size:17px; color:var(--accent); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+  .rstep .rt{ font-size:28px; font-weight:700; line-height:1.15; }
+  .rstep .rd{ font-size:18px; color:var(--muted); line-height:1.4; }
+  .rstep .pill{ align-self:flex-start; margin-top:4px; font-size:16px; font-weight:600; color:#0E1010; background:var(--accent); border-radius:999px; padding:6px 16px; }
+  .rarrow{ display:flex; align-items:center; color:var(--accent); font-size:30px; padding:0 14px; flex:0 0 auto; }
+
+  .price{ display:flex; flex-direction:column; }
+
+  /* ППО-таблица: роли + FTE по неделям + стоимость */
+  .ftebl{ max-width:1620px; display:flex; flex-direction:column; }
+  .fthead,.ftrow{ display:grid; grid-template-columns:2.3fr 1.3fr .8fr .8fr .8fr 1.5fr; align-items:center; }
+  .fthead{ font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--faint); padding-bottom:18px; border-bottom:1px solid var(--hair); }
+  .ta-c{ text-align:center; } .ta-r{ text-align:right; }
+  .ftrow{ padding:28px 0; border-bottom:1px solid var(--hair); font-size:var(--subtitle); }
+  .ftrow .role{ font-weight:600; display:flex; align-items:center; gap:18px; }
+  .ftrow .rate{ color:var(--muted); }
+  .ftrow .wk{ text-align:center; color:var(--muted); }
+  .ftrow .val{ text-align:right; font-weight:600; }
+  .ftsum{ display:flex; align-items:center; justify-content:space-between; margin-top:28px; }
+  .ftsum .sl{ font-size:var(--subtitle); color:var(--accent); font-weight:600; }
+  .ftsum .sv{ font-size:var(--subtitle); font-weight:600; } .ftsum .sv .vat{ color:var(--muted); }
+
+  .wordmark{ font-size:48px; font-weight:800; letter-spacing:.04em; color:var(--ink); }
+  .cover .ttl{ font-size:var(--cover); font-weight:800; line-height:1.0; letter-spacing:-.03em; }
+  .cover .sub{ font-size:var(--point); color:var(--muted); max-width:1160px; margin-top:30px; line-height:1.3; font-weight:400; }
+  .cover-bottom{ display:flex; justify-content:space-between; align-items:flex-end; }
+  .cover-arrow{ font-size:40px; color:var(--ink); }
+  .cover-date{ display:flex; gap:104px; font-size:var(--body); color:var(--muted); }
+
+  .placeholder{ border:1.5px dashed var(--hair); border-radius:24px; padding:60px; display:flex; align-items:center; justify-content:center; min-height:460px; text-align:center; }
+  .placeholder .pt{ font-size:var(--subtitle); color:var(--muted); }
+
+  .amt{ display:block; font-size:22px; font-weight:600; color:var(--accent); margin-top:10px; }
+  .concl{ font-size:24px; color:var(--ink); line-height:1.5; max-width:1620px; }
+  .concl .hl{ color:var(--accent); font-weight:600; }
+
+  .contactsbar{ display:flex; justify-content:space-between; align-items:flex-end; }
+  .contactgrid{ display:flex; gap:64px; }
+  .contactgrid .cl{ font-size:17px; color:var(--faint); margin-bottom:8px; }
+  .contactgrid .cv{ font-size:24px; line-height:1.3; }
+
+  @media print{
+    @page{ size:20in 11.25in; margin:0; }
+    html,body{ overflow:visible !important; background:#000 !important; height:auto !important; }
+    #scaler{ position:static !important; display:block !important; }
+    #stage{ transform:none !important; position:static !important; width:1920px !important; height:auto !important; }
+    .slide{ position:relative !important; inset:auto !important; opacity:1 !important; visibility:visible !important; width:1920px !important; height:1080px !important; page-break-after:always; break-after:page; }
+    .slide:last-child{ page-break-after:auto; break-after:auto; }
+    .slide .reveal{ animation:none !important; opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="scaler"><div id="stage">
+
+  <!-- 1 · ОБЛОЖКА -->
+  <section class="slide">
+    <div class="head"><div class="wordmark reveal">QSOFT</div></div>
+    <div class="body center cover">
+      <div class="ttl reveal">Мобильное приложение<br>ЛУКАВТО</div>
+      <div class="sub reveal">Предложение по&nbsp;разработке клиентского приложения сервиса.<br>iOS и&nbsp;Android.</div>
+    </div>
+    <div class="cover-bottom reveal">
+      <div class="cover-arrow">&xrarr;</div>
+      <div class="cover-date"><span>Июль</span><span>2026</span></div>
+    </div>
+  </section>
+
+  <!-- 2 · О КОМПАНИИ (плейсхолдер) -->
+  <section class="slide">
+    <div class="glow"></div>
+    <div class="head">
+      <div class="eyebrow reveal">О компании</div>
+      <h1 class="reveal">QSOFT</h1>
+    </div>
+    <div class="body center">
+      <div class="placeholder reveal"><div class="pt">Блок о&nbsp;компании</div></div>
+    </div>
+  </section>
+
+  <!-- 3 · ЦЕЛИ -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Цели проекта</div>
+      <h1 class="reveal">Что решает приложение</h1>
+    </div>
+    <div class="body center">
+      <div class="rows reveal">
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Коммуникация</div><div class="desc">Чат с&nbsp;сервисом и&nbsp;уведомления в&nbsp;одном приложении</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Простая запись</div><div class="desc">Запись и&nbsp;выбор слота на&nbsp;обслуживание</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Прозрачная история</div><div class="desc">Визиты, работы и&nbsp;документы по&nbsp;каждому авто</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Лояльность и&nbsp;возвраты</div><div class="desc">Акции, push и&nbsp;напоминания о&nbsp;ТО</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · СОСТАВ -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Состав приложения</div>
+      <h1 class="reveal">Что получает клиент</h1>
+    </div>
+    <div class="body center">
+      <div class="collist reveal">
+        <div>
+          <div class="ch">Личный кабинет и&nbsp;авто</div>
+          <ul class="bul">
+            <li>Авторизация по&nbsp;телефону (SMS&nbsp;/ OTP)</li>
+            <li>Гараж: список авто, привязка по&nbsp;VIN или&nbsp;госномеру</li>
+            <li>История обслуживания: работы, стоимость, статусы</li>
+            <li>Документы визита: заказ-наряд, счета, акты (PDF)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ch">Сервис и&nbsp;коммуникация</div>
+          <ul class="bul">
+            <li>Запись на&nbsp;сервис: услуга, дата, слот, фото</li>
+            <li>Чат с&nbsp;сервисом: статусы ремонта, файлы</li>
+            <li>Push: сервисные и&nbsp;маркетинговые уведомления</li>
+            <li>Акции: карусель баннеров с&nbsp;переходом на&nbsp;сайт</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · РЕШЕНИЕ -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Решение</div>
+      <h1 class="reveal">Как это работает</h1>
+    </div>
+    <div class="body center">
+      <div class="flow reveal">
+        <div class="node accent"><div class="nh">Мобильное приложение</div><div class="nd">Flutter, один код под&nbsp;iOS и&nbsp;Android</div></div>
+        <div class="arrow">&xrarr;</div>
+        <div class="node"><div class="nh">Backend-слой QSOFT</div><div class="nd">API, интеграции, push, файлы, админ-панель</div></div>
+        <div class="arrow">&xrarr;</div>
+        <div class="node store"><div class="nh">1С Альфа-Авто</div><div class="nd">Клиенты, авто, заказ-наряды, статусы, слоты</div></div>
+      </div>
+      <div class="note reveal" style="margin-top:44px; max-width:1560px; color:var(--ink);">Связка идёт через собственный бэк QSOFT, а&nbsp;не&nbsp;напрямую в&nbsp;1С. Это даёт стабильную скорость и&nbsp;устойчивость к&nbsp;изменениям в&nbsp;1С.</div>
+    </div>
+  </section>
+
+  <!-- 6 · ОТСЫЛКА НА ПРИЁМКУ -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Опыт с&nbsp;вашей 1С</div>
+      <h1 class="reveal">Часть интеграции уже в&nbsp;работе</h1>
+    </div>
+    <div class="body center">
+      <div class="subtitle reveal" style="margin-bottom:44px;">Для ЛУКАВТО мы&nbsp;уже разрабатываем приложение приёмки на&nbsp;той&nbsp;же 1С Альфа-Авто.</div>
+      <ul class="pts reveal">
+        <li>Часть контура интеграции с&nbsp;1С уже развёрнута</li>
+        <li>Модуль подписания документов переиспользуем</li>
+        <li>Общий backend заказ-нарядов на&nbsp;1С</li>
+      </ul>
+      <div class="note reveal" style="margin-top:44px; color:var(--accent); font-size:24px; font-weight:600;">Снижает риск интеграции и&nbsp;часть стоимости.</div>
+    </div>
+  </section>
+
+  <!-- 7 · КЕЙСЫ (плейсхолдер) -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Опыт</div>
+      <h1 class="reveal">Релевантные кейсы</h1>
+    </div>
+    <div class="body center">
+      <div class="placeholder reveal"><div class="pt">Блок кейсов</div></div>
+    </div>
+  </section>
+
+  <!-- 8 · ROADMAP (переход к ППО) -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Как предлагаем двигаться</div>
+      <h1 class="reveal">Задачу поняли. До&nbsp;разработки предлагаем обследование</h1>
+    </div>
+    <div class="body center">
+      <div class="road reveal">
+        <div class="rstep now">
+          <div class="rn">Шаг 1&nbsp;· 3&nbsp;недели</div>
+          <div class="rt">Предпроектное обследование</div>
+          <div class="rd">Требования, интеграция с&nbsp;1С, объём работ</div>
+          <div class="pill">Начинаем здесь</div>
+        </div>
+        <div class="rarrow">&xrarr;</div>
+        <div class="rstep">
+          <div class="rn">Шаг 2</div>
+          <div class="rt">Проектирование</div>
+          <div class="rd">ТЗ, архитектура, дизайн экранов</div>
+        </div>
+        <div class="rarrow">&xrarr;</div>
+        <div class="rstep">
+          <div class="rn">Шаг 3</div>
+          <div class="rt">Разработка</div>
+          <div class="rd">Приложение, бэк, интеграции с&nbsp;1С</div>
+        </div>
+        <div class="rarrow">&xrarr;</div>
+        <div class="rstep">
+          <div class="rn">Шаг 4</div>
+          <div class="rt">Внедрение</div>
+          <div class="rd">Тестирование, публикация в&nbsp;сторах</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · ППО: ЧТО ЭТО -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Наше предложение</div>
+      <h1 class="reveal">Начинаем с&nbsp;предпроектного обследования</h1>
+    </div>
+    <div class="body center">
+      <div class="subtitle reveal" style="margin-bottom:44px;">Бизнес-задача ясна. Детали интеграции с&nbsp;1С уточняем на&nbsp;обследовании.</div>
+      <ul class="pts reveal">
+        <li>Уточняем требования и&nbsp;интеграцию с&nbsp;1С</li>
+        <li>Фиксируем архитектуру и&nbsp;рамки проекта</li>
+        <li>Составляем Feature list с&nbsp;оценкой в&nbsp;часах</li>
+        <li>Даём точную стоимость разработки</li>
+      </ul>
+      <div class="note reveal" style="margin-top:44px; color:var(--accent); font-size:24px; font-weight:600;">Точная цена и&nbsp;объём зафиксированы до&nbsp;старта разработки.</div>
+    </div>
+  </section>
+
+  <!-- 10 · ОБЛАСТИ ПРОРАБОТКИ НА ППО -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Объём обследования</div>
+      <h1 class="reveal">Что прорабатываем на&nbsp;ППО</h1>
+    </div>
+    <div class="body center">
+      <div class="rows reveal">
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Интеграция с&nbsp;1С</div><div class="desc">Состав данных и&nbsp;методов API, доработки под&nbsp;чат, тестовый контур</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Запись на&nbsp;сервис (CJM)</div><div class="desc">Сценарий записи, слоты в&nbsp;реальном времени, подтверждение и&nbsp;синхронизация с&nbsp;1С</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Дедуп клиента и&nbsp;авто</div><div class="desc">Привязка по&nbsp;телефону и&nbsp;VIN, до&nbsp;3&nbsp;авто на&nbsp;номер, отвязка проданных</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Чат с&nbsp;сервисом</div><div class="desc">Режим и&nbsp;объём двусторонней синхронизации, типы файлов, привязка к&nbsp;заказ-наряду</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>История и&nbsp;документы</div><div class="desc">Выгрузка заказ-нарядов и&nbsp;визитов из&nbsp;1С, статусы, PDF</div></div>
+        <div class="grow-row"><div class="lead"><span class="dot"></span>Архитектура и&nbsp;рамки</div><div class="desc">Бэк-слой, объём работ, Feature list с&nbsp;оценкой</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · СТОИМОСТЬ ППО -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Стоимость ППО</div>
+      <h1 class="reveal">Предпроектное обследование&nbsp;- 3&nbsp;недели</h1>
+    </div>
+    <div class="body center">
+      <div class="ftebl reveal">
+        <div class="fthead">
+          <div>Команда</div><div>Ставка/час, без&nbsp;НДС</div>
+          <div class="ta-c">1 неделя</div><div class="ta-c">2 неделя</div><div class="ta-c">3 неделя</div>
+          <div class="ta-r">Стоимость</div>
+        </div>
+        <div class="ftrow">
+          <div class="role"><span class="dot"></span>Аналитик</div><div class="rate">3 500 ₽</div>
+          <div class="wk">1</div><div class="wk">1</div><div class="wk">1</div>
+          <div class="val">420 000 ₽</div>
+        </div>
+        <div class="ftrow">
+          <div class="role"><span class="dot"></span>Сис. архитектор (Senior)</div><div class="rate">5 000 ₽</div>
+          <div class="wk">0,5</div><div class="wk">0,5</div><div class="wk">-</div>
+          <div class="val">200 000 ₽</div>
+        </div>
+        <div class="ftsum"><div class="sl">Итого</div><div class="sv">620 000 ₽ <span class="vat">(без НДС)</span></div></div>
+      </div>
+      <div class="note reveal" style="margin-top:40px;">Срок 3&nbsp;недели&nbsp;· 1&nbsp;FTE&nbsp;=&nbsp;40&nbsp;ч/нед&nbsp;· модель Time&nbsp;&amp;&nbsp;Materials&nbsp;· суммы предварительные, без&nbsp;НДС.</div>
+    </div>
+  </section>
+
+  <!-- 12 · ИЗ ЧЕГО СКЛАДЫВАЕТСЯ ОЦЕНКА -->
+  <section class="slide">
+    <div class="head">
+      <div class="eyebrow reveal">Стоимость разработки</div>
+      <h1 class="reveal">Из чего складывается оценка</h1>
+    </div>
+    <div class="body center">
+      <div class="collist reveal">
+        <div>
+          <div class="ch">Мобильное приложение<span class="amt">iOS&nbsp;/ Android&nbsp;· ≈&nbsp;3,0 млн&nbsp;₽</span></div>
+          <ul class="bul">
+            <li>Личный кабинет: авторизация, профиль, список авто</li>
+            <li>История обслуживания автомобиля</li>
+            <li>Запись на&nbsp;сервис</li>
+            <li>Чат с&nbsp;сервисом</li>
+            <li>Push-уведомления и&nbsp;акции сервиса</li>
+            <li>Тёмная&nbsp;/ светлая тема</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ch">Backend, интеграции и&nbsp;админка<span class="amt">≈&nbsp;4,0 млн&nbsp;₽</span></div>
+          <ul class="bul">
+            <li>Интеграция с&nbsp;1С Альфа-Авто: заказ-наряды, история, клиенты, авто, статусы, запись</li>
+            <li>Push-сервис: FCM&nbsp;/ APNs</li>
+            <li>Файловое хранилище: фото и&nbsp;документы</li>
+            <li>Административная панель</li>
+          </ul>
+        </div>
+      </div>
+      <div class="concl reveal" style="margin-top:44px;">Предварительная оценка: <span class="hl">4&nbsp;-&nbsp;8 млн&nbsp;₽ без&nbsp;НДС</span> в&nbsp;зависимости от&nbsp;объёма функционала. Точную стоимость фиксируем после ППО и&nbsp;проектирования.</div>
+    </div>
+  </section>
+
+  <!-- 13 · КОНТАКТЫ -->
+  <section class="slide">
+    <div class="glow" style="right:-300px; top:-380px;"></div>
+    <div class="head"><div class="eyebrow reveal">QSOFT · мобильная разработка</div></div>
+    <div class="body center"><h1 class="reveal" style="font-size:104px;">Ваш партнёр<br>по&nbsp;цифровизации</h1></div>
+    <div class="contactsbar reveal">
+      <div class="contactgrid">
+        <div><div class="cl">Телефон</div><div class="cv">+7 (495) 771-7363</div></div>
+        <div><div class="cl">E-mail</div><div class="cv">info@qsoft.ru</div></div>
+        <div><div class="cl">Адрес</div><div class="cv">Москва, Покровский бульвар, 4/17, стр.1</div></div>
+      </div>
+      <div class="wordmark" style="color:var(--accent);">QSOFT</div>
+    </div>
+  </section>
+
+</div></div>
+<script>
+const stage=document.getElementById('stage'); const slides=[...document.querySelectorAll('.slide')]; let cur=0;
+slides.forEach((s,i)=>{ const p=document.createElement('div'); p.className='pageno'; p.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0'); s.appendChild(p); });
+function show(n){ cur=Math.max(0,Math.min(slides.length-1,n)); slides.forEach((s,i)=>s.classList.toggle('active',i===cur)); }
+document.addEventListener('keydown',e=>{ if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();show(cur+1);} if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);} if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
+document.addEventListener('click',e=>{ if(e.clientX>window.innerWidth/2)show(cur+1); else show(cur-1); });
+function scale(){ stage.style.transform=`scale(${Math.min(window.innerWidth/1920,window.innerHeight/1080)})`; } window.addEventListener('resize',scale); scale(); show(0);
+</script>
+</body>
+</html>
